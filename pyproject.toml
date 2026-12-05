@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cambium-dendro"
+version = "0.1.0"
+description = "Dendrochronology for software repositories: read a git history as a tree cross-section, and cross-date it."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+keywords = ["git", "dendrochronology", "visualization", "repository", "svg", "data-viz"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Multimedia :: Graphics",
+  "Topic :: Software Development :: Version Control :: Git",
+]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/fawaz-komo/cambium"
+Issues = "https://github.com/fawaz-komo/cambium/issues"
+
+[project.scripts]
+cambium = "cambium.cli:main"
+
+[tool.setuptools]
+packages = ["cambium"]
