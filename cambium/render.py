@@ -398,8 +398,8 @@ def _column(record: Record, x: float, width: float) -> list[str]:
     org = record.name.rsplit("/", 1)[0] if "/" in record.name else ""
     title_size = min(82.0, (width * 0.97) / (0.60 * max(4, len(name))))
     out.append(_text(x - 2, 186, name.upper(), size=title_size, weight=500, spacing=-1.5))
-    cored = f"cored {record.generated}" if record.generated else "width series"
-    subtitle = f"{record.name} \u00b7 {cored}"
+    date_note = f"latest UTC author date {record.generated}" if record.generated else "width series"
+    subtitle = f"{record.name} \u00b7 {date_note}"
     out.append(_text(x, 218, subtitle, size=15, style="italic", fill=INK_SOFT))
     out.append(_rule(x, 246, right, 246))
 
@@ -439,7 +439,7 @@ def _column(record: Record, x: float, width: float) -> list[str]:
 
     out.append(_rule(x, 690, right, 690))
     out.append(_text(x, 716, "RING WIDTH", size=9.5, family=SANS, fill=INK_SOFT, spacing=2.4, opacity=0.85))
-    out.append(_text(right, 716, "PROPORTIONAL TO LOG-SCALED INCREMENTS", size=8.5, family=SANS, fill=INK_SOFT, anchor="end", spacing=1.2, opacity=0.6))
+    out.append(_text(right, 716, "LOG-SCALED; NORMALIZED PER REPOSITORY", size=8.5, family=SANS, fill=INK_SOFT, anchor="end", spacing=1.2, opacity=0.6))
     out.extend(_profile(record, x, 740, width, 120))
     return out
 
@@ -561,6 +561,32 @@ def render_svg(record: Record, *, width: int = 1600, height: int = 1040) -> str:
             fill=INK_SOFT,
             spacing=2.2,
             opacity=0.55,
+        )
+    )
+    parts.append(
+        _text(
+            944,
+            976,
+            "ANALOGY ONLY \u00b7 ACTIVITY/DELETIONS ARE NOT HEALTH OR PRODUCTIVITY",
+            size=8.5,
+            family=SANS,
+            fill=INK_SOFT,
+            spacing=0.6,
+            opacity=0.75,
+        )
+    )
+    parts.append(
+        _text(
+            944,
+            991,
+            "WIDTHS NORMALIZED WITHIN THIS REPOSITORY"
+            if record.commits_total
+            else "WIDTHS ARE SUPPLIED MEASUREMENTS",
+            size=8.5,
+            family=SANS,
+            fill=INK_SOFT,
+            spacing=0.6,
+            opacity=0.75,
         )
     )
     parts.append("</svg>")

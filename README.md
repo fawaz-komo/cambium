@@ -14,10 +14,9 @@
 
 A tree keeps every year in its wood. A repository keeps every year in its commits.
 
-Both grow in annual increments. Both starve in bad years. Both heal around a
-wound and keep the scar. And both can be placed in time by pattern: slide an
-undated fragment against a master chronology until the fat and thin rings line
-up. That is **cross-dating**, and it is how dendrochronologists date wood.
+The tree language is an interpretive analogy, not a claim that repositories
+literally grow or heal. It is a visual heuristic for exploring commit history,
+not a measure of a project's health, value, or productivity.
 
 `cambium` reads git that way. One calendar year becomes one ring; commit volume
 becomes width; a catastrophic deletion becomes a fire scar; a year with no
@@ -58,10 +57,10 @@ command is `cambium` either way.</sub>
 
 | In a tree | In a repository |
 | --- | --- |
-| ring width | non-merge commits in the year, log-scaled to 0.30–4.00 mm |
+| ring width | non-merge commits in the year, log-scaled and normalized within this repository to 0.30–4.00 mm |
 | earlywood → latewood | work landed after 1 November darkens the close of the season |
 | pith | the first commit |
-| fire scar | a season whose largest single deletion exceeds 2.5× the median year's deletions |
+| fire scar | a season whose largest single deletion is at least 2.5× the median year's deletions |
 | drought ring | a season at or below 30% of the median |
 | missing ring | a calendar year with no commits at all |
 | partial ring | a season cut off at either end of the core |
@@ -69,7 +68,18 @@ command is `cambium` either way.</sub>
 
 Merge commits carry no tissue of their own (git reports no numstat for them), so
 they are excluded by default. Years are UTC. Dates are author dates: when the
-work happened, not when it landed.
+work happened, not when it landed. The archive's `generated` date is the latest
+included author date; `source` records the input path or identifier.
+
+These are descriptive heuristics, not biological diagnoses: widths are
+log-scaled from each specimen's own non-missing annual commit range, so widths
+are comparable within a repository, not across repositories. Missing years use
+a fixed 0.12 mm width. A fire-scar label uses a single deletion at least
+`max(500, 2.5 × median annual deletions)`; dormancy uses annual commits at or
+below `max(1, round(0.3 × median annual commits))`. A false ring requires at
+least 80 commits in a season and 55% of them within 45 days. These labels
+describe git activity and deletion patterns; they do not measure project
+health, value, or productivity.
 
 ## What you are looking at
 
@@ -92,7 +102,8 @@ $ cambium report ../requests
 CAMBIUM FIELD REPORT
 ──────────────────────────────────────────────────────────────────────────
 specimen      requests/requests
-cored         2026-12-03
+source        ../requests
+latest date   2026-12-03  (UTC author date)
 rings         16  (2011–2026)
 increments    4,885 commits by 794 authors
 tissue        8,043 file-touches
@@ -120,19 +131,31 @@ READING
 
 Everything in that report is computed, not narrated by hand: the sentences are
 templates selected by the data, so an unusual repository gets an unusual report.
+The activity and deletion counts are not health or productivity scores, and the
+ring widths are normalized to that repository's own observed range.
 
 ## Cross-dating, honestly
 
 Dendrochronology does not trust single rings; it trusts patterns. `cambium`
-slides a fragment across a master chronology, correlates the overlapping widths,
-and scores the fit with Student's *t*.
+uses the cross-dating analogy as a heuristic: it slides a fragment across a
+master chronology, correlates the overlapping widths, and scores the fit with
+Student's *t*.
 
 A raw *t* is not enough. With four or five rings a lucky alignment reaches
 t = 10 by chance, and there are dozens of alignments to try, so every match also
 gets a **family-wise p-value**: the two-sided probability of that correlation,
 multiplied by the number of lags searched, and floored by the chance of an exact
-short-pattern match (a six-ring fragment admits only 720 orderings). Dating
-requires at least eight overlapping rings and p ≤ 0.01.
+short-pattern match (a six-ring fragment admits only 720 orderings). When
+partial edge rings are considered for trimming, the result is also adjusted
+for the trim options tried. Dating requires at least eight overlapping rings
+and p ≤ 0.01.
+
+Treat these p-values as approximate evidence, not calibrated dating
+probabilities. The lag-search correction addresses trying multiple alignments;
+it does not address serial autocorrelation in commit-derived annual widths,
+which can make the usual Student's *t* evidence too optimistic. The score is
+not a guarantee that a match is real; unrelated controls and domain context
+matter.
 
 ```console
 $ cambium crossdate ../requests ../requests-2019
@@ -187,7 +210,8 @@ $ cambium ring oak.rwl -o oak.svg
 
 - **Churn is not value.** A fire scar means a lot of lines disappeared. It does
   not mean anything important was lost, and a fat ring is not a productive year.
-  This is a naturalist's instrument, not a performance review.
+  The tree terms are interpretive analogies, not health or productivity
+  measures. This is a naturalist's instrument, not a performance review.
 - **Annual granularity.** Sub-year history is invisible except as a false ring.
 - **Author dates are rewritable.** Rebase and squash change them; a repository
   with rewritten history is a tree with a graft.
@@ -242,6 +266,6 @@ recovers known offsets while refusing unrelated material.
 
 ## License
 
-MIT. The plate is yours; put it in your README.
+MIT © 2026 Fawaz Komolafe. See [LICENSE](LICENSE). The plate is yours; put it in your README.
 
 <div align="center"><sub>cambium · <i>the cambium is the living layer that makes the rings</i></sub></div>

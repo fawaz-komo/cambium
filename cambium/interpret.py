@@ -170,15 +170,17 @@ def build_report(record: Record) -> str:
     add("CAMBIUM FIELD REPORT")
     add("\u2500" * 74)
     add(f"specimen      {record.name}")
+    if record.source:
+        add(f"source        {record.source}")
     if width_only:
-        add("cored         \u2014  (bare width series, no increment data)")
+        add("latest date   \u2014  (bare width series, no author-date metadata)")
         add(f"rings         {len(record.rings)}  ({record.span})")
         add(
             f"widths        {sum(record.widths):.1f} mm total, "
             f"{sum(record.widths) / len(record.widths):.2f} mm mean"
         )
     else:
-        add(f"cored         {record.generated}")
+        add(f"latest date   {record.generated}  (UTC author date)")
         add(f"rings         {len(record.rings)}  ({record.span})")
         add(f"increments    {_n(record.commits_total)} commits by {_n(record.authors_total)} authors")
         add(f"tissue        {_n(record.files_total)} file-touches")
@@ -203,6 +205,16 @@ def build_report(record: Record) -> str:
             add(f"  {ring.year}  {ring.latewood:.0%}")
         add("")
         add(f"median season {_n(record.median_commits)} increments")
+    add("")
+    add("INTERPRETATION")
+    add("  Tree-ring labels are analogies and heuristics, not health or productivity measures.")
+    if width_only:
+        add("  Ring widths come from the supplied series; no repository activity is inferred.")
+    else:
+        add("  Activity and deletion metrics describe recorded git history, not project value.")
+        add("  Ring widths are log-scaled and normalized within this repository.")
+        add("  Dates use UTC author dates; merge commits are excluded by default.")
+        add("  Scar, dormancy, and sprint labels use heuristics (see README for thresholds).")
     return "\n".join(lines)
 
 
