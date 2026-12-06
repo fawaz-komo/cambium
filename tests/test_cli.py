@@ -42,9 +42,14 @@ class CliTests(unittest.TestCase):
         result = run("report", self.repo)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("CAMBIUM FIELD REPORT", result.stdout)
+        self.assertIn(f"source        {self.repo}", result.stdout)
         self.assertIn("2019", result.stdout)
         self.assertIn("missing", result.stdout)
         self.assertIn("wound", result.stdout)
+        self.assertIn("UTC author date", result.stdout)
+        self.assertIn("not health or productivity measures", result.stdout)
+        self.assertIn("normalized within this repository", result.stdout)
+        self.assertIn("merge commits are excluded by default", result.stdout)
 
     def test_ring_writes_svg_and_archive(self) -> None:
         svg_path = os.path.join(self.tmp.name, "plate.svg")
@@ -83,6 +88,7 @@ class CliTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("DATED", result.stdout)
         self.assertIn("secure", result.stdout)
+        self.assertIn("does not account for autocorrelation", result.stdout)
 
     def test_missing_specimen_is_an_error_not_a_traceback(self) -> None:
         result = run("report", os.path.join(self.tmp.name, "does-not-exist"))

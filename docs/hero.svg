@@ -426,7 +426,7 @@ requests/requests: 16 annual rings, 2011–2026
 <circle cx="582.9" cy="803.3" r="2.4" fill="#8e3b26" opacity="0.85" />
 <text x="944" y="96" font-size="10.5" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#5c4c3a" text-anchor="start" letter-spacing="2.6" opacity="0.8">CAMBIUM  ·  DENDROCHRONOLOGY FOR SOFTWARE</text>
 <text x="942" y="186" font-size="82" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif" fill="#2c2218" font-weight="500" text-anchor="start" letter-spacing="-1.5">REQUESTS</text>
-<text x="944" y="218" font-size="15" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif" fill="#5c4c3a" text-anchor="start" font-style="italic">requests/requests · cored 2026-12-03</text>
+<text x="944" y="218" font-size="15" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif" fill="#5c4c3a" text-anchor="start" font-style="italic">requests/requests · latest UTC author date 2026-12-03</text>
 <line x1="944.0" y1="246.0" x2="1504.0" y2="246.0" stroke="#2c2218" stroke-width="1.0" opacity="0.28" />
 <text x="944" y="288" font-size="9.5" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#5c4c3a" text-anchor="start" letter-spacing="1.9" opacity="0.85">SPAN</text>
 <text x="944" y="318" font-size="25" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif" fill="#2c2218" font-weight="500" text-anchor="start">2011–2026</text>
@@ -449,7 +449,7 @@ requests/requests: 16 annual rings, 2011–2026
 <text x="944" y="657" font-size="15.5" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif" fill="#2c2218" text-anchor="start">increments.</text>
 <line x1="944.0" y1="690.0" x2="1504.0" y2="690.0" stroke="#2c2218" stroke-width="1.0" opacity="0.28" />
 <text x="944" y="716" font-size="9.5" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#5c4c3a" text-anchor="start" letter-spacing="2.4" opacity="0.85">RING WIDTH</text>
-<text x="1504" y="716" font-size="8.5" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#5c4c3a" text-anchor="end" letter-spacing="1.2" opacity="0.6">PROPORTIONAL TO LOG-SCALED INCREMENTS</text>
+<text x="1504" y="716" font-size="8.5" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#5c4c3a" text-anchor="end" letter-spacing="1.2" opacity="0.6">LOG-SCALED; NORMALIZED PER REPOSITORY</text>
 <line x1="944.0" y1="860.0" x2="1504.0" y2="860.0" stroke="#2c2218" stroke-width="1.0" opacity="0.22" />
 <rect x="950.6" y="740.0" width="21.7" height="120.0" fill="#8d6039" opacity="0.72" />
 <text x="961.5" y="876" font-size="8.5" font-family="'SF Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#5c4c3a" text-anchor="middle" opacity="0.8">2011</text>
@@ -488,4 +488,6 @@ requests/requests: 16 annual rings, 2011–2026
 <rect x="1076" y="939" width="9" height="9" fill="#d8cdb4" stroke="#2c2218" stroke-width="0.4" opacity="0.9" />
 <text x="1091" y="947" font-size="8.5" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#5c4c3a" text-anchor="start" letter-spacing="1.4">DORMANT</text>
 <text x="96" y="946" font-size="9" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#5c4c3a" text-anchor="start" letter-spacing="2.2" opacity="0.55">PLATE 01  ·  N = 4,885 INCREMENTS</text>
+<text x="944" y="976" font-size="8.5" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#5c4c3a" text-anchor="start" letter-spacing="0.6" opacity="0.75">ANALOGY ONLY · ACTIVITY/DELETIONS ARE NOT HEALTH OR PRODUCTIVITY</text>
+<text x="944" y="991" font-size="8.5" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#5c4c3a" text-anchor="start" letter-spacing="0.6" opacity="0.75">WIDTHS NORMALIZED WITHIN THIS REPOSITORY</text>
 </svg>

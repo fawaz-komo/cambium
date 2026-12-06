@@ -52,6 +52,24 @@ class RenderTests(unittest.TestCase):
         svg = render_svg(specimen(name="acme/widget"))
         self.assertIn("acme/widget", svg)
 
+    def test_svg_discloses_heuristic_and_normalized_width_interpretation(self) -> None:
+        svg = render_svg(specimen())
+        self.assertIn("ANALOGY ONLY", svg)
+        self.assertIn("NOT HEALTH OR PRODUCTIVITY", svg)
+        self.assertIn("WIDTHS NORMALIZED WITHIN THIS REPOSITORY", svg)
+        self.assertIn("LOG-SCALED; NORMALIZED PER REPOSITORY", svg)
+        self.assertIn("latest UTC author date 2026-12-05", svg)
+
+    def test_width_series_plate_labels_input_measurements(self) -> None:
+        record = Record(
+            name="oak",
+            rings=[Ring(year=2000, width_mm=0.7), Ring(year=2001, width_mm=1.2)],
+        )
+        svg = render_svg(record)
+        ET.fromstring(svg)
+        self.assertIn("WIDTHS ARE SUPPLIED MEASUREMENTS", svg)
+        self.assertNotIn("WIDTHS NORMALIZED WITHIN THIS REPOSITORY", svg)
+
     def test_render_is_deterministic(self) -> None:
         self.assertEqual(render_svg(specimen()), render_svg(specimen()))
 

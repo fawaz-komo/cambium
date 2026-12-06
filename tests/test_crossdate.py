@@ -28,6 +28,17 @@ def noise(length: int, seed: int = 7) -> list[float]:
     return [rng.uniform(0.4, 3.2) for _ in range(length)]
 
 
+def autocorrelated_noise(length: int, seed: int) -> list[float]:
+    """A positive-valued, independent AR(1) control series."""
+    rng = random.Random(seed)
+    value = 0.0
+    result = []
+    for _ in range(length):
+        value = 0.85 * value + rng.gauss(0, 0.35)
+        result.append(2.0 + value)
+    return result
+
+
 def record(name: str, widths: list[float], first_year: int = 1900, **kwargs) -> Record:
     rings = [
         Ring(year=first_year + i, width_mm=w, commits=max(1, int(w * 10)), **kwargs)
@@ -67,6 +78,13 @@ class OffsetTests(unittest.TestCase):
         stranger = noise(14, seed=99)
         best = crossdate_series(master, stranger)[0]
         self.assertGreater(best.p, P_ACCEPT)
+
+    def test_independent_autocorrelated_series_are_not_dated(self) -> None:
+        master = record("master", autocorrelated_noise(48, seed=2))
+        stranger = record("stranger", autocorrelated_noise(16, seed=20))
+        result = crossdate(master, stranger)
+        self.assertFalse(result.dated)
+        self.assertGreater(result.best.p, P_ACCEPT)
 
     def test_short_overlap_is_refused(self) -> None:
         self.assertEqual(crossdate_series([1.0, 2.0], [1.0, 2.0], min_overlap=4), [])

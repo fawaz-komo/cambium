@@ -103,6 +103,7 @@ def cmd_crossdate(args: argparse.Namespace) -> int:
     note = f", {len(partials)} partial edge ring" + ("s" if len(partials) != 1 else "") if partials else ""
     print(f"fragment  {fragment.name:<32} {fragment.span}  ({len(fragment.rings)} rings{note})")
     print()
+    print("Caveat: the lag-search correction does not account for autocorrelation in commit-derived widths.")
     if result.best is None:
         print("no result: the series do not overlap enough to compare")
         return 1
@@ -113,7 +114,7 @@ def cmd_crossdate(args: argparse.Namespace) -> int:
         print(f"NOT DATED  \u2014  {result.verdict()}")
     print(f"  {result.summary()}")
     print()
-    print("CANDIDATES  (dated when p <= 0.01, corrected for every lag searched)")
+    print("CANDIDATES  (dated when p <= 0.01, corrected for searched lags and edge trims)")
     for match in result.candidates[:5]:
         trim = f"   trim {match.trim}" if match.trim != (0, 0) else ""
         p_text = f"{match.p:.3g}" if match.p >= 0.0005 else "<0.001"

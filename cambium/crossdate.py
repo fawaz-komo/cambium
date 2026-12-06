@@ -1,10 +1,13 @@
 """Cross-dating: matching ring patterns to place a specimen in time.
 
-Dendrochronologists do not trust single rings; they trust *patterns*. A
-fragment of unknown age is slid across a master chronology and scored on how
-well the sequence of narrow and wide rings lines up. The statistic used to
-judge the fit is Student's t on the correlation coefficient, with conventional
-acceptance bands:
+Dendrochronologists do not trust single rings; they trust *patterns*. As a
+heuristic analogy, a fragment is slid across a master chronology and scored on
+how well narrow and wide rings line up. Student's t and the lag-search
+correction quantify a conventional correlation test, not a fully calibrated
+date: the test assumes independent observations, while commit-derived annual
+series may be autocorrelated.
+
+Conventional acceptance bands:
 
     t >= 3.5   acceptable
     t >= 6.0   secure
